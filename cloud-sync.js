@@ -81,6 +81,8 @@ const CloudSync = {
 
     async _refreshFromServer() {
         try {
+            // GitHub Pages 等纯静态托管没有 /api 接口，直接跳过（避免每次打开页面都产生一条 404 请求）
+            if (typeof location !== 'undefined' && /\.github\.io$/i.test(location.hostname || '')) return;
             const r = await fetch('/api/sync-config', { signal: this._timeoutSignal(5000) });
             if (!r.ok) return;
             const j = await r.json();
