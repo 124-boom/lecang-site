@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://124-boom.github.io/lecang-site/sitemap.xml
