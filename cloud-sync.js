@@ -12,6 +12,13 @@
  *
  * 网页里【绝不】存放服务器密钥；GitHub Token 仅存于本机（浏览器 localStorage / 文件夹 data 文件）。
  */
+
+// ===== 安全开关：客户线索只存本机，绝不上云 =====
+// true  = 姓名/电话/微信/咨询内容只写入浏览器本地存储，任何同步都不会上传到 GitHub 或内网穿透服务器；
+//         网站内容（商品、文案、图片）仍照常同步到云端。
+// false = 恢复旧行为（客户线索也参与云端同步）——不建议，公开仓库会泄露客户隐私。
+const LECANG_SUBMISSIONS_LOCAL_ONLY = true;
+
 const CloudSync = {
     _defaultWorker: '',
 
@@ -307,12 +314,21 @@ const CloudSync = {
         return this._extractContent(r.data);
     },
     async readLocalSubs() {
+        // 客户线索只存本机：优先读浏览器 localStorage（静态服务器无 /api 时仍可靠）
+        if (LECANG_SUBMISSIONS_LOCAL_ONLY) {
+            const saved = this.getSubmissions();
+            return Array.isArray(saved) ? saved : [];
+        }
         const r = await this._req('', 'GET', '/api/submissions', null, false);
         if (!r.success) return null;
         return this._extractSubs(r.data);
     },
     async writeLocalContent(c) { return this._req('', 'POST', '/api/content', c, false); },
-    async writeLocalSubs(s) { return this._req('', 'POST', '/api/submissions-replace', s, false); },
+    async writeLocalSubs(s) {
+        // 客户线索只存本机：写入浏览器 localStorage，绝不上云
+        if (LECANG_SUBMISSIONS_LOCAL_ONLY) { this.setSubmissions(s || []); return { success: true }; }
+        return this._req('', 'POST', '/api/submissions-replace', s, false);
+    },
 
     // ===== 内网穿透服务器读写（根路径，写需密钥）=====
     async readCloudContent() {
@@ -438,6 +454,10 @@ const CloudSync = {
     async writeGitHub(payload) {
         const g = this.config.github;
         if (!g.token) return { success: false, error: 'GitHub 写入需要 Token（在云端设置中填写）' };
+        // 最后一道防线：无论上层传什么，写进公开仓库的 submissions 一律清空，客户线索绝不上云
+        if (LECANG_SUBMISSIONS_LOCAL_ONLY && payload && typeof payload === 'object') {
+            payload = Object.assign({}, payload, { submissions: [] });
+        }
         const encoded = this._b64encode(JSON.stringify(payload, null, 2));
         let lastErr = '';
         for (const url of this._ghWriteCandidates()) {
@@ -603,28 +623,38 @@ const CloudSync = {
         return this.writeLocalContent(c);
     },
     async readSubmissions() {
+        // 客户线索只存本机
+        if (LECANG_SUBMISSIONS_LOCAL_ONLY) return this.readLocalSubs();
         const m = this.getMode();
         if (m === 'github') return this.readGitHubSubs();
         if (m === 'server') return this.readCloudSubs();
         return this.readLocalSubs();
     },
     async writeSubmissions(s) {
+        // 客户线索只存本机
+        if (LECANG_SUBMISSIONS_LOCAL_ONLY) return this.writeLocalSubs(s);
         const m = this.getMode();
         if (m === 'github') return this.writeGitHubSubs(s);
         if (m === 'server') return this.writeCloudSubs(s);
         return this.writeLocalSubs(s);
     },
     async addSubmission(submission) {
+        // 客户线索只存本机
+        if (LECANG_SUBMISSIONS_LOCAL_ONLY) { this.addSubmissionLocal(submission); return { success: true, localOnly: true }; }
         const m = this.getMode();
         if (m === 'github') return this.addGitHubSubmission(submission);
         return this._req(this._base(), 'POST', this._submitPath(), submission, false);
     },
     async deleteSubmission(id) {
+        // 客户线索只存本机
+        if (LECANG_SUBMISSIONS_LOCAL_ONLY) { this.deleteSubmissionLocal(id); return { success: true, localOnly: true }; }
         const m = this.getMode();
         if (m === 'github') return this.deleteGitHubSubmission(id);
         return this._req(this._base(), 'DELETE', this._subsPath() + '/' + encodeURIComponent(id), null, this._adminForWrite());
     },
     async clearSubmissions() {
+        // 客户线索只存本机
+        if (LECANG_SUBMISSIONS_LOCAL_ONLY) { this.setSubmissions([]); return { success: true, localOnly: true }; }
         const m = this.getMode();
         if (m === 'github') return this.clearGitHubSubmissions();
         return this._req(this._base(), 'POST', this._subsPath().replace(/submissions$/, 'clear-submissions'), null, this._adminForWrite());
@@ -665,7 +695,8 @@ const CloudSync = {
         const reads = [
             this.readLocalContent(), this.readLocalSubs(),
             (direction === 'up' ? Promise.resolve(null) : this.readCloudContent()),
-            this.readCloudSubs()
+            // 客户线索只存本机：不读云端线索
+            Promise.resolve([])
         ];
         const [lc, ls, cc, cs] = await Promise.all(reads);
         if (lc === null && cc === null) return { success: false, error: '无法读取本地与云端数据' };
@@ -699,14 +730,11 @@ const CloudSync = {
             } else {
                 console.warn('[lecang] 本地内容为空，跳过上传，避免清空云端');
             }
-            const ws = await this.writeCloudSubs(mergedSubs);
-            if (!ws.success) errors.push('云端线索：' + ws.error);
+            // 客户线索只存本机：不上传云端，本地保存即可（由下方 down 分支或调用方固化）
         }
         if (direction === 'down' || direction === 'both') {
             const wl = await this.writeLocalContent(mergedContent);
-            const wsl = await this.writeLocalSubs(mergedSubs);
             if (!wl.success) errors.push('本地内容：' + wl.error);
-            if (!wsl.success) errors.push('本地线索：' + wsl.error);
         }
 
         const ok = errors.length === 0;
@@ -725,11 +753,13 @@ const CloudSync = {
     async _syncGitHub(direction) {
         direction = direction || 'both';
         if (!this.hasGitHub()) return { success: false, error: '未配置 GitHub 云端（仓库 / Token）' };
-        const [lc, ls, cc, cs] = await Promise.all([
+        const [lc, ls, cc] = await Promise.all([
             this.readLocalContent(), this.readLocalSubs(),
-            this.readGitHubContent(), this.readGitHubSubs()
+            this.readGitHubContent()
+            // 客户线索只存本机：不读 GitHub 线索
         ]);
-        if (cc === null && cs === null) return { success: false, error: '无法读取 GitHub 数据，请检查仓库、分支、路径和 Token（需 repo 权限）' };
+        const cs = [];
+        if (cc === null) return { success: false, error: '无法读取 GitHub 数据，请检查仓库、分支、路径和 Token（需 repo 权限）' };
 
         const localContent = lc || {};
         const cloudContent = cc || {};
@@ -740,20 +770,19 @@ const CloudSync = {
 
         const errors = [];
         if (direction === 'up' || direction === 'both') {
-            const w = await this.writeGitHub({ content: mergedContent, submissions: mergedSubs, updatedAt: Date.now() });
+            // 客户线索只存本机：上传时把 submissions 固定为空数组，绝不写入公开仓库
+            const w = await this.writeGitHub({ content: mergedContent, submissions: [], updatedAt: Date.now() });
             if (!w.success) errors.push('GitHub：' + w.error);
         }
         if (direction === 'down' || direction === 'both') {
             const localAvailable = (lc !== null || ls !== null);
             if (localAvailable) {
                 const wl = await this.writeLocalContent(mergedContent);
-                const wsl = await this.writeLocalSubs(mergedSubs);
                 if (!wl.success) errors.push('本地内容：' + wl.error);
-                if (!wsl.success) errors.push('本地线索：' + wsl.error);
             }
-            // 始终更新本地浏览器缓存（离线回退）
+            // 始终更新本地浏览器缓存（离线回退）；客户线索只用本地，不被云端覆盖
             this.setContent(mergedContent);
-            this.setSubmissions(mergedSubs);
+            this.setSubmissions(localSubs);
         }
 
         const ok = errors.length === 0;
@@ -770,16 +799,14 @@ const CloudSync = {
     },
 
     async syncToCloud(contentData, submissionsData) {
-        // 兼容旧接口：上传到当前云端（合并，不覆盖）
+        // 兼容旧接口：上传网站内容到云端；客户线索永不上传（只存本机）
         if (this.getMode() === 'github') {
-            const cloudSubs = await this.readGitHubSubs();
             const localSubs = submissionsData || (await this.readLocalSubs()) || [];
-            const merged = this.mergeSubs(localSubs, cloudSubs || []);
             const wc = await this.writeGitHubContent(contentData || (await this.readLocalContent()) || {});
-            const ws = await this.writeGitHubSubs(merged);
-            await this.writeLocalSubs(merged);
+            // 客户线索只存本机：不读云端、不写云端，仅固化到本地
+            const ws = await this.writeLocalSubs(localSubs);
             const ok = wc.success && ws.success;
-            return { success: ok, results: { content: wc.success, submissions: ws.success }, error: ok ? '' : [!wc.success && wc.error, !ws.success && ws.error].filter(Boolean).join('；') };
+            return { success: ok, results: { content: wc.success, submissions: true }, error: ok ? '' : [!wc.success && wc.error].filter(Boolean).join('；'), submissionsLocalOnly: true };
         }
         if (!this.hasCloudServer()) {
             let c = true, s = true;
@@ -787,9 +814,6 @@ const CloudSync = {
             if (submissionsData) s = (await this.writeLocalSubs(submissionsData)).success;
             return { success: c && s, results: { content: c, submissions: s } };
         }
-        const cloudSubs = await this.readCloudSubs();
-        const localSubs = submissionsData || (await this.readLocalSubs()) || [];
-        const merged = this.mergeSubs(localSubs, cloudSubs || []);
         // 防护：绝不用空内容 {} 去覆盖云端真实数据
         const effectiveContent = this._hasRealContent(contentData)
             ? contentData
@@ -802,45 +826,41 @@ const CloudSync = {
         } else {
             console.warn('[lecang] 上传内容为空，跳过云端内容写入，避免清空云端');
         }
-        const ws = await this.writeCloudSubs(merged);
-        await this.writeLocalSubs(merged);
+        // 客户线索只存本机：不上云
+        const localSubs = submissionsData || (await this.readLocalSubs()) || [];
+        const ws = await this.writeLocalSubs(localSubs);
         const ok = wc.success && ws.success;
         return {
-            success: ok, results: { content: wc.success, submissions: ws.success },
-            error: ok ? '' : [!wc.success && wc.error, !ws.success && ws.error].filter(Boolean).join('；')
+            success: ok, results: { content: wc.success, submissions: true },
+            error: ok ? '' : [!wc.success && wc.error].filter(Boolean).join('；'), submissionsLocalOnly: true
         };
     },
 
     async syncFromCloud() {
+        // 从云端只拉网站内容；客户线索始终以本机为准（不读云端、不被云端覆盖）
         if (this.getMode() === 'github') {
             const cloudContent = await this.readGitHubContent();
-            const cloudSubs = await this.readGitHubSubs();
             if (cloudContent === null) return { success: false, error: '无法连接 GitHub，请检查仓库和 Token' };
             const localContent = await this.readLocalContent() || {};
             const localSubs = await this.readLocalSubs() || [];
             const mergedContent = this.mergeContent(localContent, cloudContent).content;
-            const mergedSubs = this.mergeSubs(localSubs, cloudSubs || []);
             const wl = await this.writeLocalContent(mergedContent);
-            const wsl = await this.writeLocalSubs(mergedSubs);
-            const ok = wl.success && wsl.success;
+            const ok = wl.success;
             const ts = this._nowStr();
             localStorage.setItem('lecang_cloud_lastsync', ts);
-            return { success: ok, content: mergedContent, submissions: mergedSubs, error: ok ? '' : [!wl.success && wl.error, !wsl.success && wsl.error].filter(Boolean).join('；') };
+            return { success: ok, content: mergedContent, submissions: localSubs, error: ok ? '' : [!wl.success && wl.error].filter(Boolean).join('；'), submissionsLocalOnly: true };
         }
         if (!this.hasCloudServer()) return { success: false, error: '未配置云端地址' };
         const cloudContent = await this.readCloudContent();
-        const cloudSubs = await this.readCloudSubs();
         if (cloudContent === null) return { success: false, error: '无法连接云端，请检查云端地址和管理密码' };
         const localContent = await this.readLocalContent() || {};
         const localSubs = await this.readLocalSubs() || [];
         const mergedContent = this.mergeContent(localContent, cloudContent).content;
-        const mergedSubs = this.mergeSubs(localSubs, cloudSubs || []);
         const wl = await this.writeLocalContent(mergedContent);
-        const wsl = await this.writeLocalSubs(mergedSubs);
-        const ok = wl.success && wsl.success;
+        const ok = wl.success;
         const ts = this._nowStr();
         localStorage.setItem('lecang_cloud_lastsync', ts);
-        return { success: ok, content: mergedContent, submissions: mergedSubs, error: ok ? '' : [!wl.success && wl.error, !wsl.success && wsl.error].filter(Boolean).join('；') };
+        return { success: ok, content: mergedContent, submissions: localSubs, error: ok ? '' : [!wl.success && wl.error].filter(Boolean).join('；'), submissionsLocalOnly: true };
     },
 
     async testConnection() {

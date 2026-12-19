@@ -4,9 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>乐藏 · 后台管理系统</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;500;600;700&family=Noto+Sans+SC:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <!-- 已移除 Google Fonts 外链（国内无法访问会拖慢加载），改用系统自带字体 -->
     <style>
         :root {
             --cream: #EDE4D0;
@@ -31,7 +29,7 @@
         }
 
         body {
-            font-family: 'Noto Sans SC', 'Microsoft YaHei', sans-serif;
+            font-family: -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Segoe UI', sans-serif;
             background: var(--paper);
             color: var(--ink);
             line-height: 1.6;
@@ -69,7 +67,7 @@
         }
 
         .sidebar-header h1 {
-            font-family: 'Noto Serif SC', serif;
+            font-family: 'Noto Serif SC', 'Source Han Serif SC', 'Songti SC', 'STSong', 'SimSun', 'Times New Roman', serif;
             font-size: 22px;
             font-weight: 700;
             letter-spacing: 3px;
@@ -161,7 +159,7 @@
         }
 
         .topbar h2 {
-            font-family: 'Noto Serif SC', serif;
+            font-family: 'Noto Serif SC', 'Source Han Serif SC', 'Songti SC', 'STSong', 'SimSun', 'Times New Roman', serif;
             font-size: 22px;
             font-weight: 700;
             color: var(--ink);
@@ -248,7 +246,7 @@
         }
 
         .section-title-bar h3 {
-            font-family: 'Noto Serif SC', serif;
+            font-family: 'Noto Serif SC', 'Source Han Serif SC', 'Songti SC', 'STSong', 'SimSun', 'Times New Roman', serif;
             font-size: 28px;
             font-weight: 700;
             color: var(--ink);
@@ -276,7 +274,7 @@
         }
 
         .card-header h4 {
-            font-family: 'Noto Serif SC', serif;
+            font-family: 'Noto Serif SC', 'Source Han Serif SC', 'Songti SC', 'STSong', 'SimSun', 'Times New Roman', serif;
             font-size: 18px;
             font-weight: 600;
             color: var(--ink);
@@ -286,7 +284,7 @@
         }
 
         .card-header h4 .badge {
-            font-family: 'Noto Sans SC', sans-serif;
+            font-family: -apple-system, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif;
             font-size: 12px;
             background: var(--cream);
             color: var(--deep-red);
@@ -571,7 +569,7 @@
         }
 
         .stat-card .stat-value {
-            font-family: 'Noto Serif SC', serif;
+            font-family: 'Noto Serif SC', 'Source Han Serif SC', 'Songti SC', 'STSong', 'SimSun', 'Times New Roman', serif;
             font-size: 28px;
             font-weight: 700;
             color: var(--deep-red);
@@ -652,7 +650,7 @@
             display: flex;
             align-items: center;
             justify-content: center;
-            font-family: 'Noto Serif SC', serif;
+            font-family: 'Noto Serif SC', 'Source Han Serif SC', 'Songti SC', 'STSong', 'SimSun', 'Times New Roman', serif;
             font-size: 40px;
             font-weight: 700;
             color: rgba(255, 255, 255, 0.9);
@@ -1469,10 +1467,10 @@
         let customers = [];
 
         // ===== API helpers =====
-        // GitHub Pages 静态站无后台：托管在 github.io 时把接口指向花生壳服务器，
-        // 这样在「GitHub 后台」也能读到客户留言。本地 / 花生壳域名仍走相对路径。
-        const SERVER_ORIGIN = 'https://74781265sopc.vicp.fun';
-        const API_BASE = (location.hostname.endsWith('github.io')) ? SERVER_ORIGIN : '';
+        // 原花生壳服务器地址已失效，已移除（不再向死地址请求，避免每次操作白等 5 秒超时）。
+        // 后台现在走「GitHub 云端同步 / 本机浏览器存储」；如以后接了自建后台，把 SERVER_ORIGIN 填上即可。
+        const SERVER_ORIGIN = '';
+        const API_BASE = SERVER_ORIGIN;
         const MAX_PRODUCTS = 16; // 产品数量上限：后台可新增/删除，前端按此动态渲染（改这里即可调整上限）
 
         // 浏览器兼容的超时信号（旧浏览器无 AbortSignal.timeout 时降级为无超时，避免报错伪装成“无法连接”）
@@ -2089,7 +2087,7 @@
                 div.style.cssText = 'background:var(--paper);border-radius:12px;padding:20px;margin-bottom:16px;border:1px solid var(--border);';
                 div.innerHTML = `
                     <div style="display:flex;align-items:center;gap:12px;margin-bottom:14px;">
-                        <span style="width:36px;height:36px;background:var(--deep-red);color:var(--cream);border-radius:8px;display:flex;align-items:center;justify-content:center;font-family:'Noto Serif SC',serif;font-size:18px;font-weight:700;">${iconVal || f.num}</span>
+                        <span style="width:36px;height:36px;background:var(--deep-red);color:var(--cream);border-radius:8px;display:flex;align-items:center;justify-content:center;font-family:'Songti SC','STSong','SimSun',serif;font-size:18px;font-weight:700;">${iconVal || f.num}</span>
                         <span style="font-size:13px;color:var(--warm-brown);font-weight:600;">特色 ${f.num}</span>
                     </div>
                     <div class="form-row" style="grid-template-columns:80px 1fr 2fr;">
@@ -2471,7 +2469,7 @@
             }
 
             let html = '<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;">';
-            html += '<h4 style="font-family:Noto Serif SC,serif;font-size:18px;color:var(--ink);">📝 提交时间：' + record.time + '</h4>';
+            html += '<h4 style="font-family:SimSun,serif;font-size:18px;color:var(--ink);">📝 提交时间：' + record.time + '</h4>';
             html += '<div style="display:flex;gap:8px;">';
             html += '<button class="btn btn-outline btn-sm" onclick="exportSingleExcel(' + idx + ')">导出此条</button>';
             html += '<button class="btn btn-danger btn-sm" onclick="deleteHistoryItem(' + idx + ')">删除此条</button>';

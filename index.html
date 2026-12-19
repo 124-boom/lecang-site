@@ -4,9 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>乐藏 · 佛珠念珠 | 传承东方禅意之美</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;500;600;700&family=Noto+Sans+SC:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <!-- 已移除 Google Fonts 外链（国内无法访问会拖慢首屏），改用系统自带字体 -->
     <style>
         :root {
             --cream: #EDE4D0;
@@ -27,7 +25,7 @@
         }
 
         body {
-            font-family: 'Noto Sans SC', 'Microsoft YaHei', sans-serif;
+            font-family: -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Segoe UI', sans-serif;
             color: var(--ink);
             background-color: var(--paper);
             line-height: 1.8;
@@ -96,7 +94,7 @@
         }
 
         .nav-logo-text {
-            font-family: 'Noto Serif SC', serif;
+            font-family: 'Noto Serif SC', 'Source Han Serif SC', 'Songti SC', 'STSong', 'SimSun', 'Times New Roman', serif;
             font-size: 24px;
             font-weight: 700;
             color: var(--deep-red);
@@ -210,7 +208,7 @@
         }
 
         .hero-text h1 {
-            font-family: 'Noto Serif SC', serif;
+            font-family: 'Noto Serif SC', 'Source Han Serif SC', 'Songti SC', 'STSong', 'SimSun', 'Times New Roman', serif;
             font-size: 64px;
             font-weight: 700;
             color: var(--deep-red);
@@ -289,7 +287,7 @@
         }
 
         .section-tag {
-            font-family: 'Noto Serif SC', serif;
+            font-family: 'Noto Serif SC', 'Source Han Serif SC', 'Songti SC', 'STSong', 'SimSun', 'Times New Roman', serif;
             font-size: 14px;
             color: var(--deep-red);
             letter-spacing: 6px;
@@ -298,7 +296,7 @@
         }
 
         .section-title {
-            font-family: 'Noto Serif SC', serif;
+            font-family: 'Noto Serif SC', 'Source Han Serif SC', 'Songti SC', 'STSong', 'SimSun', 'Times New Roman', serif;
             font-size: 42px;
             font-weight: 700;
             color: var(--ink);
@@ -365,7 +363,7 @@
 
         .product-image::before {
             content: '佛珠';
-            font-family: 'Noto Serif SC', serif;
+            font-family: 'Noto Serif SC', 'Source Han Serif SC', 'Songti SC', 'STSong', 'SimSun', 'Times New Roman', serif;
             font-size: 72px;
             color: rgba(166, 38, 32, 0.1);
             font-weight: 700;
@@ -403,7 +401,7 @@
         }
 
         .product-name {
-            font-family: 'Noto Serif SC', serif;
+            font-family: 'Noto Serif SC', 'Source Han Serif SC', 'Songti SC', 'STSong', 'SimSun', 'Times New Roman', serif;
             font-size: 22px;
             font-weight: 600;
             color: var(--ink);
@@ -488,7 +486,7 @@
 
         .about-image-main::before {
             content: '樂藏';
-            font-family: 'Noto Serif SC', serif;
+            font-family: 'Noto Serif SC', 'Source Han Serif SC', 'Songti SC', 'STSong', 'SimSun', 'Times New Roman', serif;
             font-size: 140px;
             color: rgba(237, 228, 208, 0.25);
             font-weight: 700;
@@ -503,7 +501,7 @@
         }
 
         .about-text h2 {
-            font-family: 'Noto Serif SC', serif;
+            font-family: 'Noto Serif SC', 'Source Han Serif SC', 'Songti SC', 'STSong', 'SimSun', 'Times New Roman', serif;
             font-size: 36px;
             font-weight: 700;
             color: var(--ink);
@@ -546,7 +544,7 @@
         }
 
         .feature-text h4 {
-            font-family: 'Noto Serif SC', serif;
+            font-family: 'Noto Serif SC', 'Source Han Serif SC', 'Songti SC', 'STSong', 'SimSun', 'Times New Roman', serif;
             font-size: 18px;
             margin-bottom: 6px;
             color: var(--ink);
@@ -599,7 +597,7 @@
         }
 
         .why-card h3 {
-            font-family: 'Noto Serif SC', serif;
+            font-family: 'Noto Serif SC', 'Source Han Serif SC', 'Songti SC', 'STSong', 'SimSun', 'Times New Roman', serif;
             font-size: 20px;
             margin-bottom: 12px;
             color: var(--ink);
@@ -678,7 +676,7 @@
             display: flex;
             align-items: center;
             justify-content: center;
-            font-family: 'Noto Serif SC', serif;
+            font-family: 'Noto Serif SC', 'Source Han Serif SC', 'Songti SC', 'STSong', 'SimSun', 'Times New Roman', serif;
             font-size: 72px;
             font-weight: 700;
             color: rgba(166, 38, 32, 0.18);
@@ -739,7 +737,7 @@
         }
 
         .contact-info h3 {
-            font-family: 'Noto Serif SC', serif;
+            font-family: 'Noto Serif SC', 'Source Han Serif SC', 'Songti SC', 'STSong', 'SimSun', 'Times New Roman', serif;
             font-size: 28px;
             margin-bottom: 30px;
             color: var(--cream);
@@ -906,6 +904,93 @@
 
         .form-success.show {
             display: block;
+        }
+
+        /* ===== 静态站「留言直达」结果卡片：留言已复制 → 引导访客加微信粘贴发送 ===== */
+        .leave-result {
+            display: none;
+            background: var(--paper);
+            border: 1px solid rgba(166, 38, 32, 0.25);
+            border-radius: 12px;
+            padding: 18px 20px;
+            margin-bottom: 20px;
+            color: var(--ink);
+        }
+
+        .leave-result.show {
+            display: block;
+        }
+
+        .leave-result .leave-title {
+            font-weight: 700;
+            color: var(--deep-red);
+            font-size: 16px;
+            margin-bottom: 8px;
+        }
+
+        .leave-result .leave-tip {
+            font-size: 14px;
+            color: var(--warm-brown);
+            margin-bottom: 10px;
+            line-height: 1.7;
+        }
+
+        .leave-result .leave-wechat {
+            font-size: 15px;
+            margin-bottom: 10px;
+        }
+
+        .leave-result .leave-wechat strong {
+            color: var(--deep-red);
+            font-size: 17px;
+            letter-spacing: 0.5px;
+            user-select: all;
+        }
+
+        .leave-result .leave-preview {
+            background: #fff;
+            border: 1px dashed rgba(92, 75, 55, 0.35);
+            border-radius: 8px;
+            padding: 10px 12px;
+            font-family: inherit;
+            font-size: 13px;
+            line-height: 1.7;
+            white-space: pre-wrap;
+            word-break: break-all;
+            max-height: 180px;
+            overflow: auto;
+            margin-bottom: 12px;
+            user-select: text;
+        }
+
+        .leave-result .leave-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .leave-result .leave-btn {
+            display: inline-block;
+            padding: 8px 16px;
+            border-radius: 999px;
+            background: var(--deep-red);
+            color: #fff;
+            font-family: inherit;
+            font-size: 14px;
+            line-height: 1.4;
+            border: 1px solid var(--deep-red);
+            cursor: pointer;
+            text-decoration: none;
+            transition: opacity 0.2s;
+        }
+
+        .leave-result .leave-btn.ghost {
+            background: transparent;
+            color: var(--deep-red);
+        }
+
+        .leave-result .leave-btn:hover {
+            opacity: 0.85;
         }
 
         .server-badge {
@@ -1375,6 +1460,17 @@
                     <div class="form-success" id="formSuccess">
                         ✓ 感谢您的留言！乐藏客服会尽快与您联系。
                     </div>
+                    <div class="leave-result" id="leaveResult" aria-live="polite">
+                        <div class="leave-title" id="leaveTitle">✓ 留言内容已复制到剪贴板</div>
+                        <p class="leave-tip">请打开微信，添加客服并把复制好的留言粘贴发送给我们（也可以直接打电话）：</p>
+                        <div class="leave-wechat">客服微信：<strong data-key="contact-wechat">LeZang_Beads</strong></div>
+                        <pre class="leave-preview" id="leavePreview"></pre>
+                        <div class="leave-actions">
+                            <button type="button" class="leave-btn" id="leaveCopyBtn">再复制一次</button>
+                            <a class="leave-btn ghost" id="leaveCallBtn" href="tel:18009747456">拨打电话咨询</a>
+                            <a class="leave-btn ghost" id="leaveMailBtn" href="mailto:782290861@qq.com">发邮件</a>
+                        </div>
+                    </div>
                     <form onsubmit="handleSubmit(event)">
                         <div class="form-group">
                             <label for="name">您的姓名 <span style="color:var(--light-red);">*</span></label>
@@ -1431,11 +1527,14 @@
     <script src="cloud-sync.js"></script>
     <script>
         // ===== API helpers =====
-        // GitHub Pages 是纯静态站、没有后台：当页面托管在 github.io 时，把接口指向家常开的
-        // 花生壳服务器，客户留言才能真正进入本机后台（服务器已开启跨域 CORS）。本地 / 花生壳
-        // 域名仍走相对路径，行为不变。
-        const SERVER_ORIGIN = 'https://74781265sopc.vicp.fun';
-        const API_BASE = (location.hostname.endsWith('github.io')) ? SERVER_ORIGIN : '';
+        // 本站托管在 GitHub Pages（纯静态，没有后台）。原花生壳服务器地址已失效，已移除，
+        // 不再向任何死地址发请求（避免每次加载/验证码都白等 5 秒超时）。
+        // 如以后要接自建后台：把 SERVER_ORIGIN 填成后台地址（如 https://api.example.com）；
+        // 如要用第三方表单服务（Formspree / 腾讯问卷等）：把 FORM_ENDPOINT 填成接收地址；
+        // 两者都留空 = 使用「微信/电话直达」留言方式（留言自动复制 → 访客粘贴到微信发送）。
+        const SERVER_ORIGIN = '';
+        const FORM_ENDPOINT = '';
+        const API_BASE = SERVER_ORIGIN;
         const MAX_PRODUCTS = 16; // 与后台一致：产品数量上限，前端按此动态渲染
         let serverOnline = false;
 
@@ -1446,6 +1545,7 @@
         }
 
         async function apiGet(path) {
+            if (!API_BASE) return null; // 静态站：没有后台接口，直接走本地逻辑
             try {
                 const res = await fetch(API_BASE + path, { signal: makeTimeout(5000) });
                 if (!res.ok) return null;
@@ -1454,6 +1554,7 @@
         }
 
         async function apiPost(path, data) {
+            if (!API_BASE) return null;
             try {
                 const res = await fetch(API_BASE + path, {
                     method: 'POST',
@@ -1474,16 +1575,18 @@
             const eEl = document.getElementById('captchaError');
             if (eEl) eEl.textContent = '';
             if (iEl) iEl.value = '';
-            try {
-                const r = await fetch(API_BASE + '/api/captcha', { cache: 'no-store' });
-                if (r.ok) {
-                    const d = await r.json();
-                    captcha = { token: d.token || '', answer: null, server: true };
-                    if (qEl) qEl.textContent = d.question || '请完成验证';
-                    return;
-                }
-            } catch (e) { /* 无服务器（如 GitHub Pages）走前端回退 */ }
-            // 回退：纯前端算术题，至少拦住手动刷屏 / 最简单的脚本
+            if (API_BASE) {
+                try {
+                    const r = await fetch(API_BASE + '/api/captcha', { cache: 'no-store' });
+                    if (r.ok) {
+                        const d = await r.json();
+                        captcha = { token: d.token || '', answer: null, server: true };
+                        if (qEl) qEl.textContent = d.question || '请完成验证';
+                        return;
+                    }
+                } catch (e) { /* 无服务器时走前端回退 */ }
+            }
+            // 回退（静态站默认）：纯前端算术题，至少拦住手动刷屏 / 最简单的脚本
             const a = 1 + Math.floor(Math.random() * 9);
             const b = 1 + Math.floor(Math.random() * 9);
             captcha = { token: '', answer: a + b, server: false };
@@ -1495,6 +1598,7 @@
         }
 
         async function checkServerStatus() {
+            if (!API_BASE || !window.CloudSync) return; // 静态站：不显示「服务器/云端」角标
             const result = await apiGet('/api/status');
             const badge = document.getElementById('serverBadge');
             if (result && result.online) {
@@ -1702,6 +1806,7 @@
         }
 
         async function pollContent() {
+            if (!API_BASE) return; // 静态站：不轮询不存在的接口（内容更新靠刷新/后台同步 cloud-data.json）
             try {
                 const r = await fetch((API_BASE || '') + '/api/content?t=' + Date.now(), { cache: 'no-store' });
                 if (!r.ok) return;
@@ -1728,13 +1833,82 @@
             document.addEventListener('visibilitychange', () => { if (!document.hidden) pollContent(); });
         }
 
+        function pad2(n) { return String(n).padStart(2, '0'); }
+
+        // 把表单整理成一段适合粘贴到微信的纯文本留言
+        function buildLeaveText(fd) {
+            const now = new Date();
+            const t = now.getFullYear() + '-' + pad2(now.getMonth() + 1) + '-' + pad2(now.getDate()) + ' ' + pad2(now.getHours()) + ':' + pad2(now.getMinutes());
+            return [
+                '【乐藏佛珠 · 咨询留言】',
+                '姓名：' + (fd.name || ''),
+                '电话：' + (fd.phone || ''),
+                fd.wechat ? '微信：' + fd.wechat : '',
+                fd.product ? '意向产品：' + fd.product : '',
+                fd.message ? '咨询内容：' + fd.message : '',
+                '提交时间：' + t
+            ].filter(Boolean).join('\n');
+        }
+
+        // 复制文本：优先用异步剪贴板 API，失败则退回隐藏 textarea + execCommand（老内核/微信内置浏览器）
+        function copyText(text) {
+            function legacyCopy() {
+                try {
+                    const ta = document.createElement('textarea');
+                    ta.value = text;
+                    ta.setAttribute('readonly', '');
+                    ta.style.cssText = 'position:fixed;left:-9999px;top:0;opacity:0;';
+                    document.body.appendChild(ta);
+                    ta.select();
+                    ta.setSelectionRange(0, text.length);
+                    const ok = document.execCommand('copy');
+                    document.body.removeChild(ta);
+                    return ok;
+                } catch (e) { return false; }
+            }
+            if (navigator.clipboard && window.isSecureContext) {
+                return navigator.clipboard.writeText(text).then(() => true).catch(() => legacyCopy());
+            }
+            return Promise.resolve(legacyCopy());
+        }
+
+        // 静态站默认留言方式：留言整理好 → 自动复制 → 显示客服微信/电话/邮箱，访客粘贴到微信即可送达
+        async function deliverByWeChat(fd) {
+            const text = buildLeaveText(fd);
+            const copied = await copyText(text);
+
+            // 联系方式以页面实际渲染的内容为准（后台改过号码会自动跟着变）
+            const phoneEl = document.querySelector('.contact-info [data-key="contact-phone"]');
+            const mailEl = document.querySelector('.contact-info [data-key="contact-email"]');
+            const phone = phoneEl ? phoneEl.textContent.trim() : '';
+            const mail = mailEl ? mailEl.textContent.trim() : '';
+
+            const callBtn = document.getElementById('leaveCallBtn');
+            if (callBtn && /^[0-9+\- ]{5,20}$/.test(phone)) callBtn.href = 'tel:' + phone.replace(/\s+/g, '');
+            const mailBtn = document.getElementById('leaveMailBtn');
+            if (mailBtn && mail.indexOf('@') > 0) {
+                mailBtn.href = 'mailto:' + mail + '?subject=' + encodeURIComponent('乐藏佛珠咨询') + '&body=' + encodeURIComponent(text);
+            }
+
+            const prev = document.getElementById('leavePreview');
+            if (prev) prev.textContent = text;
+            const title = document.getElementById('leaveTitle');
+            if (title) title.textContent = copied ? '✓ 留言内容已复制到剪贴板' : '请长按下方留言内容，手动复制后发给客服';
+            const box = document.getElementById('leaveResult');
+            if (box) {
+                box.classList.add('show');
+                try { box.scrollIntoView({ behavior: 'smooth', block: 'center' }); } catch (e) {}
+            }
+        }
+
         async function handleSubmit(e) {
             e.preventDefault();
             const btn = document.getElementById('submitBtn');
             const successMsg = document.getElementById('formSuccess');
+            const leaveBox = document.getElementById('leaveResult');
             const capInput = document.getElementById('captchaAnswer');
 
-            // —— 客户端先校验验证码（无服务器时这是唯一闸门；有服务器时作预检）——
+            // —— 客户端先校验验证码（静态站下这是唯一闸门；有后台时作预检）——
             const capVal = (capInput ? capInput.value : '').trim();
             if (!capVal) {
                 showCaptchaError('请先填写验证码');
@@ -1758,59 +1932,82 @@
             };
 
             btn.disabled = true;
-            btn.textContent = '正在提交...';
+            btn.textContent = '正在处理...';
+            if (successMsg) successMsg.classList.remove('show');
+            if (leaveBox) leaveBox.classList.remove('show');
 
-            let resp = { ok: false, status: 0, json: null };
-            try {
-                const r = await fetch(API_BASE + '/api/submit', {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify(formData),
-                    signal: makeTimeout(8000)
-                });
-                resp = { ok: r.ok, status: r.status, json: await r.json().catch(() => null) };
-            } catch (err) { resp = { ok: false, status: 0, json: null }; }
-
-            btn.disabled = false;
-            btn.textContent = '提交咨询';
-
-            if (resp.ok && resp.json && resp.json.success) {
-                // 本机已保存；若配置了云端，用服务端归一化后的同一条记录推送，避免重复
-                if (CloudSync.hasCloud() && resp.json.submission) {
-                    CloudSync.addSubmission(resp.json.submission).catch(() => {});
+            function finishSuccess(msg) {
+                btn.disabled = false;
+                btn.textContent = '提交咨询';
+                if (successMsg) {
+                    successMsg.innerHTML = msg;
+                    successMsg.classList.add('show');
+                    setTimeout(() => successMsg.classList.remove('show'), 6000);
                 }
-                successMsg.innerHTML = '✓ 感谢您的留言！乐藏客服会尽快与您联系。';
-                successMsg.classList.add('show');
                 e.target.reset();
                 showCaptchaError('');
                 loadCaptcha();
-                setTimeout(() => successMsg.classList.remove('show'), 5000);
-                return;
             }
 
-            // 服务端明确返回验证码错误：提示并刷新，绝不写入本机当成功
-            if (resp.json && resp.json.error && /验证码/.test(resp.json.error)) {
-                showCaptchaError(resp.json.error);
-                loadCaptcha();
-                return;
+            // 1) 自建后台（SERVER_ORIGIN 填了才走这里）
+            if (API_BASE) {
+                let resp = { ok: false, status: 0, json: null };
+                try {
+                    const r = await fetch(API_BASE + '/api/submit', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify(formData),
+                        signal: makeTimeout(8000)
+                    });
+                    resp = { ok: r.ok, status: r.status, json: await r.json().catch(() => null) };
+                } catch (err) { resp = { ok: false, status: 0, json: null }; }
+
+                if (resp.ok && resp.json && resp.json.success) {
+                    finishSuccess('✓ 感谢您的留言！乐藏客服会尽快与您联系。');
+                    return;
+                }
+                // 服务端明确返回验证码错误：提示并刷新，绝不写入本机当成功
+                if (resp.json && resp.json.error && /验证码/.test(resp.json.error)) {
+                    btn.disabled = false;
+                    btn.textContent = '提交咨询';
+                    showCaptchaError(resp.json.error);
+                    loadCaptcha();
+                    return;
+                }
             }
 
-            // 其它失败（服务器未启动等）：存到本机，联网后可在后台上传
-            const now = new Date();
-            const pad = n => String(n).padStart(2, '0');
-            const localSub = {
-                name: formData.name, phone: formData.phone, wechat: formData.wechat,
-                product: formData.product, message: formData.message,
-                time: now.getFullYear() + '-' + pad(now.getMonth()+1) + '-' + pad(now.getDate()) + ' ' + pad(now.getHours()) + ':' + pad(now.getMinutes()) + ':' + pad(now.getSeconds()),
-                timestamp: now.getTime()
-            };
-            CloudSync.addSubmissionLocal(localSub);
-            // 仅本机暂存（后台不可达）：如实提示，不谎报“提交成功”
-            successMsg.innerHTML = '✓ 已存入本机（后台暂不可达，联网后将自动同步到后台）';
-            successMsg.classList.add('show');
-            e.target.reset();
+            // 2) 第三方表单接收地址（FORM_ENDPOINT 填了才走这里）
+            if (FORM_ENDPOINT) {
+                try {
+                    const r = await fetch(FORM_ENDPOINT, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+                        body: JSON.stringify({
+                            name: formData.name, phone: formData.phone, wechat: formData.wechat,
+                            product: formData.product, message: formData.message,
+                            _subject: '乐藏官网 · 客户咨询留言',
+                            姓名: formData.name, 电话: formData.phone, 微信: formData.wechat,
+                            意向产品: formData.product, 咨询内容: formData.message,
+                            time: new Date().toLocaleString('zh-CN', { hour12: false })
+                        }),
+                        signal: makeTimeout(10000)
+                    });
+                    if (r.ok) {
+                        finishSuccess('✓ 感谢您的留言！乐藏客服会尽快与您联系。');
+                        return;
+                    }
+                } catch (err) { /* 继续走下面的直达方式 */ }
+            }
+
+            // 3) 静态站默认：微信/电话直达（没有后台也不谎报“提交成功”，留言由访客粘贴到微信送达）
+            btn.disabled = false;
+            btn.textContent = '提交咨询';
+            try {
+                await deliverByWeChat(formData);
+            } catch (err) {
+                showCaptchaError('生成留言失败，请直接拨打页面上的咨询电话');
+            }
             loadCaptcha();
-            setTimeout(() => successMsg.classList.remove('show'), 5000);
         }
 
         function toggleMobileMenu() {
@@ -1849,6 +2046,13 @@
             loadCaptcha();
             const _cr = document.getElementById('captchaRefresh');
             if (_cr) _cr.addEventListener('click', loadCaptcha);
+            const _lc = document.getElementById('leaveCopyBtn');
+            if (_lc) _lc.addEventListener('click', async () => {
+                const prev = document.getElementById('leavePreview');
+                const ok = await copyText(prev ? prev.textContent : '');
+                _lc.textContent = ok ? '已复制 ✓' : '复制失败，请长按文字手动复制';
+                setTimeout(() => { _lc.textContent = '再复制一次'; }, 2000);
+            });
         });
     </script>
 
