@@ -15,7 +15,7 @@
     "product1-price": "1688",
     "product1-badge": "人气之选",
     "product2-name": "黄花梨极品缨子瘤",
-    "product2-desc": "满布缨子瘤疤，荧光通透如玉。黄老油梨，木中黄金，料质莹润玻璃底，颗颗精挑细选，佩戴赏玩，纹理绚烂，传世收藏臻品。",
+    "product2-desc": "满布瘿子瘤疤，荧光通透如玉。黄老油梨，木中黄金，料质莹润玻璃底，颗颗精挑细选，佩戴赏玩，纹理绚烂，传世收藏臻品。",
     "product2-price": "28600",
     "product2-badge": "收藏级",
     "product3-name": "星月菩提",
@@ -23,7 +23,7 @@
     "product3-price": "998",
     "product3-badge": "常年热销",
     "product4-name": "沉香念珠",
-    "product4-desc": "油膏片状凝润饱满，香韵馥郁清冽入心。达拉干正区沉水老料，单株尺寸约0.6mm ，共 108 颗念珠，醇化充足油脂丰厚，凉韵带绵柔奶香，常温香气明晰穿透力佳，持珠品嗅，心绪平和舒缓。",
+    "product4-desc": "油膏片状凝润饱满，香韵馥郁清冽入心。达拉干正区沉水老料，单珠尺寸约6mm ，共 108 颗念珠，醇化充足油脂丰厚，凉韵带绵柔奶香，常温香气明晰穿透力佳，持珠品嗅，心绪平和舒缓。",
     "product4-price": "5500",
     "product4-badge": "臻选",
     "about-title": "关于乐藏",
@@ -117,7 +117,7 @@
     "product6-link": "",
     "product6-contact": "1",
     "product7-name": "核雕财神爷+弥勒佛",
-    "product7-desc": "雕工流畅神态生动，笑面祥和福韵绵长。财弥组合 2.0-2.5 mm尺寸，弥勒财神喜乐开怀，掌托元宝铜钱如意福袋，蕴纳和气生财，佩戴赏玩，纳福聚财。",
+    "product7-desc": "雕工流畅神态生动，笑面祥和福韵绵长。财弥组合 2.0-2.5 cm尺寸，弥勒财神喜乐开怀，掌托元宝铜钱如意福袋，蕴纳和气生财，佩戴赏玩，纳福聚财。",
     "product7-price": "1688",
     "product7-badge": "口碑爆款",
     "product7-image": "/data/uploads/________7__jpg-1783514768041-5xan1x.jpg",
@@ -137,8 +137,8 @@
     "product9-image": "/data/uploads/________8__jpg-1783517646847-k2aion.jpg",
     "product9-link": "",
     "product9-contact": "1",
-    "updatedAt": 1797693948455
+    "updatedAt": 1797694641740
   },
   "submissions": [],
-  "updatedAt": 1797693948455
+  "updatedAt": 1797694641740
 }
